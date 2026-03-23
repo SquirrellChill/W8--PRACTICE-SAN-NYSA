@@ -1,0 +1,13 @@
+Q1  Why states containing an array or an object should be treated as read only?
+React state must be treated as immutable. If you directly modify an array or object (e.g., stuffs.push(newStuff)), React will not detect the change because the reference to the array or object stays the same. Without immutability, React cannot trigger a proper re-render.
+
+Q2  Why do we need to create a new array when we want to add a created object to a state array?
+React compares the old state reference with the new state reference. If you reuse the same array, React thinks nothing changed. By creating a new array (e.g., [...stuffs, newStuff]), you give React a new reference, which triggers a re-render.
+
+Q3  What is the spread operator? How can you use it to clone the state array and add the new created object?
+The spread operator (...) expands the elements of an array or object. Example:
+const arr = [1, 2, 3];
+const newArr = [...arr, 4]; // [1, 2, 3, 4]
+In React state, you use it to clone the existing array and append the new object:
+setStuffs([...stuffs, newStuff]);
+
